@@ -1,0 +1,46 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the Processes tab
+        2. ...
+  - type: input
+    id: version
+    attributes:
+      label: Task Manager version or commit
+      description: "The release, or the commit you built from (`git rev-parse --short HEAD`)."
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS and desktop
+      description: Output of `lsb_release -ds` and `echo $XDG_SESSION_TYPE`
+      placeholder: Ubuntu 24.04 LTS, GNOME on X11
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU(s)
+      description: Only needed for GPU or display issues.
+      placeholder: Intel Iris Xe + NVIDIA RTX 4060
+  - type: textarea
+    id: logs
+    attributes:
+      label: Terminal output
+      description: Run `RUST_BACKTRACE=1 taskman` in a terminal and paste what it prints.
+      render: text

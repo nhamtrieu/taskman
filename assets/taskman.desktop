@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Task Manager
+GenericName=System Monitor
+Comment=View and manage processes, CPU, memory, disk, network and services
+Exec=taskman
+Icon=taskman
+Terminal=false
+Categories=System;Monitor;GTK;
+Keywords=process;kill;cpu;memory;monitor;task;
+StartupWMClass=taskman

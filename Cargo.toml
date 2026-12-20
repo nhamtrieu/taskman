@@ -1,0 +1,28 @@
+[package]
+name = "taskman"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "A native Task Manager for Ubuntu: processes, performance graphs, GPU, services, startup apps and a CPU/RAM top-bar item"
+license = "MIT"
+repository = "https://github.com/nhamtrieu/taskman"
+readme = "README.md"
+keywords = ["task-manager", "system-monitor", "linux", "egui", "process"]
+categories = ["command-line-utilities", "gui", "os::linux-apis"]
+
+[dependencies]
+eframe = { version = "0.37.0", default-features = false, features = ["glow", "default_fonts", "clipboard", "links", "wayland", "x11", "accesskit"] }
+egui = { version = "0.37.0", features = ["monochrome_emoji_fonts"] }
+egui_extras = { version = "0.37.0", features = ["file", "image", "svg"] }
+libc = "0.2.191"
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+nvml-wrapper = "0.13"
+ksni = { version = "0.3.9", default-features = false, features = ["blocking", "ayatana", "async-io"] }
+
+[features]
+# Dev hooks: TASKMAN_SHOT=out.png screenshots, TASKMAN_CLICKS scripted input.
+dev = []
+
+[profile.release]
+strip = true
+lto = "thin"
