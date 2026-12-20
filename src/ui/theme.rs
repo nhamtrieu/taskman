@@ -239,7 +239,7 @@ pub fn apply(ctx: &egui::Context) {
     v.window_fill = th.card;
     v.extreme_bg_color = th.chart_bg;
     v.faint_bg_color = mix(th.bg, th.text, 0.035);
-    v.code_bg_color = th.card;
+    v.code.bg_color = th.card;
     v.override_text_color = None;
     v.weak_text_color = Some(th.weak);
     v.hyperlink_color = th.info;
