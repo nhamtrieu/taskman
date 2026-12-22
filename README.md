@@ -100,6 +100,11 @@ Requirements:
 
 ## Install (current user, no sudo)
 
+Prebuilt (x86_64, Ubuntu 22.04 or newer): download `taskman-<version>-linux-x86_64.tar.gz` from
+[Releases](https://github.com/nhamtrieu/taskman/releases), unpack it and run `./install.sh` inside.
+
+From source:
+
 ```bash
 ./install.sh             # binary → ~/.local/bin, launcher → app grid ("Task Manager")
 ./install.sh --uninstall

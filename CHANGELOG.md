@@ -24,6 +24,7 @@ First release.
 - Top-bar item (`taskman --tray`) showing CPU and memory, with *Show at login*.
 - Themes: Neon, Sunset, Aurora, Candy and Classic.
 - `install.sh` to install for the current user without sudo.
+- Prebuilt x86_64 binary on GitHub Releases; `install.sh` also installs it from the unpacked archive.
 
 [Unreleased]: https://github.com/nhamtrieu/taskman/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/nhamtrieu/taskman/releases/tag/v0.1.0

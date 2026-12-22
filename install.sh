@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Build and install Task Manager for the current user (no sudo needed).
+# Build (or, from a release archive, use the prebuilt binary) and install Task Manager for the
+# current user (no sudo needed).
 #   ./install.sh            install to ~/.local
 #   ./install.sh --uninstall
 set -euo pipefail
@@ -16,8 +17,13 @@ if [[ "${1:-}" == "--uninstall" ]]; then
     exit 0
 fi
 
-cargo build --release
-install -Dm755 target/release/taskman "$BIN/taskman"
+if [[ -f Cargo.toml ]]; then
+    cargo build --release
+    SRC=target/release/taskman
+else
+    SRC=./taskman  # unpacked release archive: prebuilt binary next to this script
+fi
+install -Dm755 "$SRC" "$BIN/taskman"
 install -Dm644 assets/taskman.desktop "$APPS/taskman.desktop"
 install -Dm644 assets/taskman.svg "$ICONS/taskman.svg"
 update-desktop-database "$APPS" 2>/dev/null || true
