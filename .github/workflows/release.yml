@@ -1,0 +1,67 @@
+name: Release
+
+# Push a tag such as v0.2.0 (matching `version` in Cargo.toml) to build and publish a release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  release:
+    name: Build and publish
+    # The oldest supported Ubuntu, so the binary's glibc requirement stays low enough for
+    # 22.04 and newer.
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the tag matches Cargo.toml
+        run: |
+          version=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match Cargo.toml version $version"
+            exit 1
+          fi
+
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+
+      - name: Package
+        run: |
+          name="taskman-${GITHUB_REF_NAME}-linux-x86_64"
+          mkdir -p "dist/$name/assets"
+          cp target/release/taskman install.sh LICENSE README.md CHANGELOG.md "dist/$name/"
+          cp assets/taskman.desktop assets/taskman.svg "dist/$name/assets/"
+          tar -C dist -czf "dist/$name.tar.gz" "$name"
+          cp target/release/taskman dist/taskman-linux-x86_64
+          (cd dist && sha256sum "$name.tar.gz" taskman-linux-x86_64 > SHA256SUMS)
+
+      - name: Release notes from CHANGELOG.md
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '
+            /^## \[/ { if (found) exit; if (index($0, "## [" v "]") == 1) { found = 1; next } }
+            /^\[[^]]+\]: / { exit }
+            found
+          ' CHANGELOG.md > notes.md
+          if [[ ! -s notes.md ]]; then
+            echo "::error::No section for $version in CHANGELOG.md"
+            exit 1
+          fi
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --title "$GITHUB_REF_NAME" \
+            --notes-file notes.md \
+            --verify-tag \
+            dist/*.tar.gz dist/taskman-linux-x86_64 dist/SHA256SUMS
