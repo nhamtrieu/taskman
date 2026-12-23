@@ -6,6 +6,12 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-23
+
+### Added
+
+- Dracula theme.
+
 ## [0.1.0] - 2026-12-20
 
 First release.
@@ -26,5 +32,6 @@ First release.
 - `install.sh` to install for the current user without sudo.
 - Prebuilt x86_64 binary on GitHub Releases; `install.sh` also installs it from the unpacked archive.
 
-[Unreleased]: https://github.com/nhamtrieu/taskman/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/nhamtrieu/taskman/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/nhamtrieu/taskman/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/nhamtrieu/taskman/releases/tag/v0.1.0

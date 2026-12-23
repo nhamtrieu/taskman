@@ -1,6 +1,6 @@
 [package]
 name = "taskman"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.95"
 description = "A native Task Manager for Ubuntu: processes, performance graphs, GPU, services, startup apps and a CPU/RAM top-bar item"
