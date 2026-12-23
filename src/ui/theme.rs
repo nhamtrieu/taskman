@@ -40,7 +40,7 @@ const fn c(hex: u32) -> Color32 {
     Color32::from_rgb((hex >> 16) as u8, (hex >> 8) as u8, hex as u8)
 }
 
-pub static THEMES: [Theme; 5] = [
+pub static THEMES: [Theme; 6] = [
     Theme {
         name: "Neon",
         dark: true,
@@ -144,6 +144,41 @@ pub static THEMES: [Theme; 5] = [
             c(0xffc94f),
             c(0xb5f25a),
             c(0x5af27e),
+        ],
+    },
+    Theme {
+        name: "Dracula",
+        dark: true,
+        bg: c(0x282a36),
+        bar: c(0x21222c),
+        card: c(0x343746),
+        chart_bg: c(0x191a21),
+        grid: c(0x44475a),
+        text: c(0xf8f8f2),
+        weak: c(0x6272a4),
+        selection: c(0x44475a),
+        cpu: c(0x8be9fd),
+        mem: c(0xbd93f9),
+        disk: c(0x50fa7b),
+        disk_w: c(0xf1fa8c),
+        net: c(0xffb86c),
+        net_tx: c(0xff79c6),
+        gpu: c(0xff79c6),
+        ok: c(0x50fa7b),
+        warn: c(0xf1fa8c),
+        bad: c(0xff5555),
+        info: c(0x8be9fd),
+        tabs: [c(0xbd93f9), c(0xff79c6), c(0x50fa7b), c(0xffb86c), c(0x8be9fd)],
+        heat: [c(0x50fa7b), c(0xf1fa8c), c(0xff5555)],
+        rainbow: [
+            c(0xff5555),
+            c(0xffb86c),
+            c(0xf1fa8c),
+            c(0x50fa7b),
+            c(0x8be9fd),
+            c(0x6272a4),
+            c(0xbd93f9),
+            c(0xff79c6),
         ],
     },
     Theme {

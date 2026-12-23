@@ -78,7 +78,7 @@ opens the mount point.
   *Remove from top bar*. Double-click: open Task Manager (or bring it to the front).
 - Uses the StatusNotifierItem label (`XAyatanaLabel`), shown by Ubuntu's AppIndicator extension.
 
-**Themes** (🎨 menu in the top bar): Neon (default), Sunset, Aurora, Candy (light) and Classic.
+**Themes** (🎨 menu in the top bar): Neon (default), Sunset, Aurora, Dracula, Candy (light) and Classic.
 Every tab and resource has its own accent; charts use gradient fills with a glow line, table cells
 show coloured load bars, states are shown as coloured badges.
 
